@@ -3,341 +3,419 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Konferenskarta</title>
+<title>Enhetskarta</title>
 
 <style>
-
-body{
-    margin:0;
-    font-family:Arial,sans-serif;
-    display:flex;
-    height:100vh;
-    overflow:hidden;
+* {
+    box-sizing: border-box;
 }
 
-#sidebar{
-    width:14%;
-    min-width:200px;
-    max-width:280px;
-
-    height:100vh;
-
-    background:#f4f4f4;
-    border-right:1px solid #ccc;
-    overflow-y:auto;
-    padding:6px;
-    flex-shrink:0;
-
-    display:flex;
-    flex-direction:column;
-}
-#sidebar h2{
-    margin:12px 0 8px 0;
-    text-align:center;
-    font-size:16px;
-    font-weight:bold;
-    color:#333;
-}
-#roomList{
-    flex:1;
-
-    display:flex;
-    flex-direction:column;
-
-    gap:1px;
-}
-.room{
-    padding:3px 6px;
-    margin:1px 0;
-
-    background:white;
-    border:1px solid #bbb;
-    border-radius:4px;
-
-    cursor:pointer;
-
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-
-    font-size:12px;
-
-    min-height:20px;
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
 }
 
-.room:hover{
-    background:#e8f4ff;
-    border-color:#4da3ff;
+#sidebar {
+    width: 20%;
+    min-width: 240px;
+    max-width: 340px;
+    height: 100vh;
+    background: #f4f4f4;
+    border-right: 1px solid #ccc;
+    overflow-y: auto;
+    padding: 6px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
 }
 
-
-.room.selected{
-    background:#c8ffc8;
-    border-color:#008000;
-    font-weight:bold;
+#sidebar h2 {
+    margin: 12px 0 8px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
 }
 
-.room-name{
-    flex:1;
+#roomList {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
 }
 
-.room-seats{
-    margin-left:10px;
-    font-weight:bold;
-    color:#444;
-    white-space:nowrap;
-
-    font-size:12px;
+.room {
+    padding: 4px 6px;
+    margin: 1px 0;
+    background: white;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    min-height: 24px;
 }
 
-#mapContainer{
-    flex:1;
-    overflow:hidden;
-    background:#ddd;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
+.room:hover {
+    background: #e8f4ff;
+    border-color: #4da3ff;
 }
 
-
-#map{
-    position:relative;
-    width:100%;
-    height:100%;
+.room.selected {
+    background: #c8ffc8;
+    border-color: #008000;
+    font-weight: bold;
 }
 
-#map img{
-    width:100%;
-    height:100%;
-    object-fit:contain;
-    display:block;
+.room-name {
+    flex: 1;
 }
 
-
-.marker{
-    position:absolute;
-
-    width:1.6%;
-    aspect-ratio:1/1;
-
-    background:#00cc00;
-    border:2px solid #008000;
-    border-radius:6px;
-
-    display:none;
-    cursor:move;
-
-    box-shadow:0 0 15px rgba(0,255,0,0.8);
+.room-ip {
+    margin-left: 10px;
+    font-weight: bold;
+    color: #444;
+    white-space: nowrap;
+    font-size: 12px;
 }
 
-.marker.active{
-    display:block;
+#mapContainer {
+    flex: 1;
+    overflow: hidden;
+    background: #ddd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-#lockButton{
-    width:100%;
-    margin-top:auto;
-
-    padding:6px;
-    font-size:16px;
-    font-weight:bold;
-
-    background:#00cc00;
-    border:2px solid #666;
-    border-radius:6px;
-
-    cursor:pointer;
+#map {
+    position: relative;
+    width: 100%;
+    height: 100%;
 }
 
+#map img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.marker {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: #00cc00;
+    border: 2px solid #008000;
+    border-radius: 6px;
+    display: none;
+    cursor: move;
+    box-shadow: 0 0 15px rgba(0,255,0,0.8);
+    transform: translate(-50%, -50%);
+    touch-action: none;
+}
+
+.marker.active {
+    display: block;
+}
+
+#lockButton {
+    width: 100%;
+    margin-top: 8px;
+    padding: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    background: #00cc00;
+    border: 2px solid #666;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#info {
+    font-size: 12px;
+    color: #444;
+    padding: 8px 2px;
+    line-height: 1.4;
+}
 </style>
 </head>
 
 <body>
 
 <div id="sidebar">
-    <h2>Konferensrum</h2>
+
+    <h2>Enheter</h2>
 
     <div id="roomList"></div>
 
+    <div id="info">
+        Välj en enhet för att visa dess markering.
+        Lås upp markeringarna för att flytta dem.
+        Positionerna sparas automatiskt i webbläsaren.
+    </div>
+
     <button id="lockButton">
-        Rum låsta
+        Markeringar låsta
     </button>
+
 </div>
 
 <div id="mapContainer">
-
     <div id="map">
 
         <img
             id="mapImage"
             src="Konf-rum.jpg"
             draggable="false"
-            alt="Konferenskarta">
+            alt="Enhetskarta">
 
     </div>
-
 </div>
 
 <script>
 
+// ==========================================
+// INSTÄLLNINGAR
+// ==========================================
+
 let boxesLocked = true;
+
+const storageKey = "SETOP_ENHETSKARTA_POSITIONER";
+
+
+// ==========================================
+// SAMTLIGA ENHETER OCH IP-ADRESSER
+// ==========================================
 
 const rooms = [
 
-    {name:"Brocken", seats:"4P"},
-    {name:"Fryken", seats:"10P"},
-    {name:"Granberget plan 2", seats:"16P"},
-    {name:"Gräsberget plan 2", seats:"12P"},
-    {name:"Hovfjället plan 2", seats:"12P"},
-    {name:"Hänsjön", seats:"2P"},
-    {name:"Kymmen", seats:"4P"},
-    {name:"Kläggen", seats:"5P"},
-    {name:"Kälksjön", seats:"10P"},
-    {name:"Letten", seats:"6P"},
-    {name:"Lilla utb-salen", seats:"10P"},
-    {name:"Ljusnan", seats:"10P"},
-    {name:"Stora utb-salen", seats:"30+P"},
-    {name:"Mangen", seats:"16P"},
-    {name:"Matsalen", seats:"200+P"},
-    {name:"Röjden", seats:"16P"},
-    {name:"Sirsjön", seats:"10P"},
-    {name:"Tossebergsklätten plan 2", seats:"18P"},
-    {name:"Valberget plan 2", seats:"8P"},
-    {name:"Vassjön", seats:"8P"},
-    {name:"Velen", seats:"4P"},
-    {name:"Vägsjön", seats:"4P"}
+    {name:"SETOP001", ip:"10.2.20.60"},
+    {name:"SETOP023", ip:"10.2.20.23"},
+    {name:"SETOP025", ip:"10.2.20.25"},
+    {name:"SETOP027", ip:"10.2.20.27"},
+    {name:"SETOP032", ip:"10.2.20.32"},
+    {name:"SETOP045", ip:"10.2.20.45"},
+    {name:"SETOP047", ip:"10.2.20.47"},
+    {name:"SETOP048", ip:"10.2.20.48"},
+    {name:"SETOP051", ip:"10.2.20.51"},
+    {name:"SETOP055", ip:"10.2.20.55"},
+    {name:"SETOP057", ip:"10.2.20.57"},
+    {name:"SETOP065", ip:"10.2.20.65"},
+    {name:"SETOP066", ip:"10.2.20.66"},
+    {name:"SETOP067", ip:"10.2.20.67"},
+    {name:"SETOP070", ip:"10.2.20.70"},
+    {name:"SETOP071", ip:"10.2.20.73"},
+    {name:"SETOP072", ip:"10.2.20.72"},
+    {name:"SETOP073", ip:"10.2.20.73"},
+    {name:"SETOP074", ip:"10.2.20.74"},
+    {name:"SETOP100", ip:"10.2.20.100"},
+    {name:"SETOP103", ip:"10.2.20.103"},
+    {name:"SETOP110", ip:"10.2.20.10"},
+    {name:"SETOP111", ip:"10.2.20.11"},
+    {name:"SETOP113", ip:"10.2.20.13"},
+    {name:"SETOP114", ip:"10.2.20.14"},
+    {name:"SETOP116", ip:"10.2.20.16"},
+    {name:"SETOP117", ip:"10.2.20.17"},
+    {name:"SETOP122", ip:"10.2.20.22"},
+    {name:"SETOP123", ip:"10.2.20.123"},
+    {name:"SETOP124", ip:"10.2.20.124"},
+    {name:"SETOP125", ip:"10.2.20.125"},
+    {name:"SETOP128", ip:"10.2.20.28"},
+    {name:"SETOP133", ip:"10.2.20.33"},
+    {name:"SETOP134", ip:"10.2.20.34"},
+    {name:"SETOP135", ip:"10.2.20.35"},
+    {name:"SETOP136", ip:"10.2.20.36"},
+    {name:"SETOP137", ip:"10.2.20.37"},
+    {name:"SETOP138", ip:"10.2.20.38"},
+    {name:"SETOP139", ip:"10.2.20.39"},
+    {name:"SETOP140", ip:"10.2.20.40"},
+    {name:"SETOP141", ip:"10.2.20.41"},
+    {name:"SETOP142", ip:"10.2.20.42"},
+    {name:"SETOP143", ip:"10.2.20.43"},
+    {name:"SETOP144", ip:"10.2.20.44"},
+    {name:"SETOP152", ip:"10.2.20.49"},
+    {name:"SETOP24", ip:"10.2.20.24"},
+    {name:"SETOP378", ip:"10.2.20.30"},
+    {name:"SETOPLABEL06", ip:"10.2.20.31"},
+    {name:"SETOPLABEL503", ip:"10.2.20.96"},
+    {name:"SETOPLABEL505", ip:"10.2.20.29"},
+    {name:"SETOPPCAB001", ip:"10.2.20.101"},
+    {name:"SETOPRINT160", ip:"10.2.20.69"},
+    {name:"SETOPZEBRA001", ip:"10.2.20.81"},
+    {name:"SETOPZEBRA003", ip:"10.2.20.83"},
+    {name:"SETOPZEBRA004", ip:"10.2.20.84"},
+    {name:"SETOPZEBRA006", ip:"10.2.20.86"},
+    {name:"SETOPZEBRA007", ip:"10.2.20.87"},
+    {name:"SETOPZEBRA008", ip:"10.2.20.88"},
+    {name:"SETOPZEBRA009", ip:"10.2.20.89"},
+    {name:"SETOPZEBRA010", ip:"10.2.20.90"},
+    {name:"SETOPZEBRA012", ip:"10.2.20.92"},
+    {name:"SETOPZEBRA013", ip:"10.2.20.93"},
+    {name:"SETOPZEBRA014", ip:"10.2.20.94"},
+    {name:"SETOPZEBRA015", ip:"10.2.20.95"},
+    {name:"SETPBRADY001", ip:"10.2.20.102"}
 
 ];
 
-const positions = {
 
-    "Brocken": {x:65.4737,y:63.4890},
-    "Fryken": {x:63.7368,y:63.5844},
-    "Granberget plan 2": {x:64.3158,y:56.5300},
-    "Gräsberget plan 2": {x:81.3684,y:0.2860},
-    "Hovfjället plan 2": {x:79.8421,y:6.1964},
-    "Hänsjön": {x:62.4211,y:51.7636},
-    "Kymmen": {x:59.2632,y:40.7054},
-    "Kläggen": {x:61.9474,y:33.2698},
-    "Kälksjön": {x:27.4211,y:35.1764},
-    "Letten": {x:65.3684,y:58.1506},
-    "Lilla utb-salen": {x:13.7368,y:27.6454},
-    "Ljusnan": {x:92.3158,y:40.8961},
-    "Stora utb-salen": {x:13.3684,y:21.2583},
-    "Mangen": {x:11.8421,y:5.8151},
-    "Matsalen": {x:60.5789,y:72.1640},
-    "Röjden": {x:81.4737,y:96.1868},
-    "Sirsjön": {x:17.5789,y:18.4938},
-    "Tossebergsklätten plan 2": {x:55.9474,y:56.7207},
-    "Valberget plan 2": {x:65.2105,y:40.8008},
-    "Vassjön": {x:65.4211,y:54.8141},
-    "Velen": {x:58.2632,y:60.4385},
-    "Vägsjön": {x:64.9474,y:52.2402}
+// ==========================================
+// LADDA SPARADE POSITIONER
+// ==========================================
 
-};
+let positions = {};
+
+try {
+    positions = JSON.parse(
+        localStorage.getItem(storageKey) || "{}"
+    );
+} catch(error) {
+    positions = {};
+}
+
+
+// ==========================================
+// HTML-ELEMENT
+// ==========================================
 
 const sidebar = document.getElementById("roomList");
 const map = document.getElementById("map");
 const img = document.getElementById("mapImage");
 
-function positionMarker(marker, roomName){
 
-    const imageRatio = 2895 / 1598;
+// ==========================================
+// BERÄKNA BILDENS VERKLIGA POSITION
+// ==========================================
+
+function getImageBounds() {
+
+    const imageWidth = img.naturalWidth || 2895;
+    const imageHeight = img.naturalHeight || 1598;
 
     const containerWidth = map.clientWidth;
     const containerHeight = map.clientHeight;
 
-    let imageWidth;
-    let imageHeight;
+    const imageRatio = imageWidth / imageHeight;
+
+    let width;
+    let height;
     let offsetX;
     let offsetY;
 
-    if(containerWidth / containerHeight > imageRatio){
+    if(containerWidth / containerHeight > imageRatio) {
 
-        imageHeight = containerHeight;
-        imageWidth = imageHeight * imageRatio;
+        height = containerHeight;
+        width = height * imageRatio;
 
-        offsetX = (containerWidth - imageWidth) / 2;
+        offsetX = (containerWidth - width) / 2;
         offsetY = 0;
 
-    }else{
+    } else {
 
-        imageWidth = containerWidth;
-        imageHeight = imageWidth / imageRatio;
+        width = containerWidth;
+        height = width / imageRatio;
 
         offsetX = 0;
-        offsetY = (containerHeight - imageHeight) / 2;
+        offsetY = (containerHeight - height) / 2;
 
     }
 
-    marker.style.left =
-        offsetX +
-        (imageWidth * positions[roomName].x / 100)
-        + "px";
+    return {
+        width: width,
+        height: height,
+        offsetX: offsetX,
+        offsetY: offsetY
+    };
 
-    marker.style.top =
-        offsetY +
-        (imageHeight * positions[roomName].y / 100)
-        + "px";
 }
 
 
+// ==========================================
+// POSITIONERA MARKERING
+// ==========================================
+
+function positionMarker(marker, roomName) {
+
+    const bounds = getImageBounds();
+
+    let position = positions[roomName];
+
+    // Nya enheter placeras i mitten tills de flyttas.
+    if(!position) {
+        position = {
+            x: 50,
+            y: 50
+        };
+    }
+
+    marker.style.left =
+        bounds.offsetX +
+        (bounds.width * position.x / 100) +
+        "px";
+
+    marker.style.top =
+        bounds.offsetY +
+        (bounds.height * position.y / 100) +
+        "px";
+
+}
+
+
+// ==========================================
+// SPARA POSITIONER
+// ==========================================
+
+function savePositions() {
+
+    localStorage.setItem(
+        storageKey,
+        JSON.stringify(positions)
+    );
+
+}
+
+
+// ==========================================
+// SKAPA LISTA OCH MARKERINGAR
+// ==========================================
+
 rooms.forEach(room => {
 
+    // Skapa enhet i vänsterpanelen
+
     const btn = document.createElement("div");
+
     btn.className = "room";
 
     btn.innerHTML = `
         <span class="room-name">${room.name}</span>
-        <span class="room-seats">${room.seats}</span>
+        <span class="room-ip">${room.ip}</span>
     `;
 
     sidebar.appendChild(btn);
 
+
+    // Skapa grön markering på kartan
+
     const marker = document.createElement("div");
+
     marker.className = "marker";
+
     marker.dataset.room = room.name;
+
+    marker.title = room.name + " - " + room.ip;
 
     map.appendChild(marker);
 
-    let dragging = false;
-    let offsetX = 0;
-    let offsetY = 0;
 
-    marker.addEventListener("mousedown", e => {
-
-        if(boxesLocked) return;
-
-        dragging = true;
-
-        offsetX = e.clientX - marker.offsetLeft;
-        offsetY = e.clientY - marker.offsetTop;
-
-        e.preventDefault();
-
-    });
-
-    document.addEventListener("mousemove", e => {
-
-        if(!dragging) return;
-
-        marker.style.left = (e.clientX - offsetX) + "px";
-        marker.style.top = (e.clientY - offsetY) + "px";
-
-    });
-
-    document.addEventListener("mouseup", () => {
-
-        if(!dragging) return;
-
-        dragging = false;
-
-console.log(
-    `"${room.name}": {x:${((parseInt(marker.style.left)/img.clientWidth)*100).toFixed(4)}, y:${((parseInt(marker.style.top)/img.clientHeight)*100).toFixed(4)}}`
-);
-
-    });
+    // ======================================
+    // VÄLJ ENHET
+    // ======================================
 
     btn.addEventListener("click", () => {
 
@@ -348,48 +426,152 @@ console.log(
             .forEach(r => r.classList.remove("selected"));
 
         marker.classList.add("active");
+
         btn.classList.add("selected");
+
+        positionMarker(marker, room.name);
+
+    });
+
+
+    // ======================================
+    // FLYTTA MARKERING
+    // ======================================
+
+    let dragging = false;
+
+    marker.addEventListener("pointerdown", e => {
+
+        if(boxesLocked) return;
+
+        dragging = true;
+
+        marker.setPointerCapture(e.pointerId);
+
+        e.preventDefault();
+
+    });
+
+
+    marker.addEventListener("pointermove", e => {
+
+        if(!dragging) return;
+
+        const bounds = getImageBounds();
+
+        const mapRect = map.getBoundingClientRect();
+
+        const mouseX = e.clientX - mapRect.left;
+        const mouseY = e.clientY - mapRect.top;
+
+        let x =
+            ((mouseX - bounds.offsetX) / bounds.width) * 100;
+
+        let y =
+            ((mouseY - bounds.offsetY) / bounds.height) * 100;
+
+        // Begränsa markering till kartbilden
+
+        x = Math.max(0, Math.min(100, x));
+        y = Math.max(0, Math.min(100, y));
+
+        positions[room.name] = {
+            x: Number(x.toFixed(4)),
+            y: Number(y.toFixed(4))
+        };
+
+        positionMarker(marker, room.name);
+
+    });
+
+
+    marker.addEventListener("pointerup", () => {
+
+        if(!dragging) return;
+
+        dragging = false;
+
+        savePositions();
+
+        console.log(
+            room.name,
+            room.ip,
+            positions[room.name]
+        );
+
+    });
+
+    marker.addEventListener("pointercancel", () => {
+
+        if(!dragging) return;
+
+        dragging = false;
+
+        savePositions();
 
     });
 
 });
 
-function updateMarkers(){
 
-    document.querySelectorAll(".marker").forEach(marker => {
+// ==========================================
+// UPPDATERA ALLA MARKERINGAR
+// ==========================================
 
-        positionMarker(marker, marker.dataset.room);
+function updateMarkers() {
 
-    });
+    document.querySelectorAll(".marker")
+        .forEach(marker => {
+
+            positionMarker(
+                marker,
+                marker.dataset.room
+            );
+
+        });
 
 }
 
+
+// ==========================================
+// LADDA SIDA OCH ÄNDRA FÖNSTERSTORLEK
+// ==========================================
+
 window.addEventListener("load", updateMarkers);
+
 window.addEventListener("resize", updateMarkers);
 
+img.addEventListener("load", updateMarkers);
+
+
+// ==========================================
+// LÅS / LÅS UPP MARKERINGAR
+// ==========================================
+
 document.getElementById("lockButton")
-.addEventListener("click", () => {
+    .addEventListener("click", () => {
 
-    boxesLocked = !boxesLocked;
+        boxesLocked = !boxesLocked;
 
-    const btn = document.getElementById("lockButton");
+        const btn = document.getElementById("lockButton");
 
-    if(boxesLocked){
+        if(boxesLocked) {
 
-        btn.textContent = "Rum låsta";
-        btn.style.background = "#00cc00";
+            btn.textContent = "Markeringar låsta";
 
-    }else{
+            btn.style.background = "#00cc00";
 
-        btn.textContent = "Rum upplåsta";
-        btn.style.background = "#ffcc00";
+        } else {
 
-    }
+            btn.textContent = "Markeringar upplåsta";
 
-});
+            btn.style.background = "#ffcc00";
+
+        }
+
+    });
 
 </script>
 
 </body>
 </html>
-
